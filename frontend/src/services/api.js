@@ -25,3 +25,13 @@ export const exportCSV = async (keyword, location, cities = [], types = []) => {
   a.click();
   window.URL.revokeObjectURL(url);
 };
+
+export const sendChatMessage = async ({ keyword, location, results, messages }) => {
+  const res = await axios.post(`${BASE}/api/ai/chat`, {
+    keyword,
+    location,
+    results,
+    messages,
+  });
+  return res.data;
+};
